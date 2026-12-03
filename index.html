@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111019">
+<title>ALYREN — Your business, connected</title>
+<link rel="stylesheet" href="styles.css?v=20261203repair2">
+</head>
+<body>
+<div class="app-shell">
+  <header class="app-header">
+    <a class="brand" href="#" onclick="navigate('home');return false" aria-label="ALYREN home">ALY<span>R</span>EN</a>
+    <div class="header-actions">
+      <span class="header-chip" id="headerBusiness">Business platform</span>
+      <button class="icon-btn menu-trigger" onclick="toggleMenu()" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="mainContent" class="page-content" aria-live="polite"></main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-tab="home" onclick="navigate('home')"><span class="nav-icon">⌂</span><span>Home</span></button>
+    <button class="nav-item" data-tab="orders" onclick="navigate('orders')"><span class="nav-icon">▤</span><span>Orders</span></button>
+    <button class="nav-item" data-tab="products" onclick="navigate('products')"><span class="nav-icon">▦</span><span>Products</span></button>
+    <button class="nav-item" data-tab="printing" onclick="navigate('printing')"><span class="nav-icon">✳</span><span>Printing</span></button>
+    <button class="nav-item" data-tab="profile" onclick="navigate('profile')"><span class="nav-icon">♙</span><span>Profile</span></button>
+  </nav>
+</div>
+<div class="menu-scrim" id="menuScrim" onclick="closeMenu()"></div>
+<aside class="side-drawer" id="sideDrawer" aria-label="More options">
+  <div class="drawer-top"><div><div class="drawer-kicker">ALYREN MENU</div><h2>Explore</h2></div><button class="icon-btn close-btn" onclick="closeMenu()" aria-label="Close menu">×</button></div>
+  <div class="drawer-business" id="drawerBusiness"><span class="avatar">A</span><div><strong>Welcome to ALYREN</strong><small>Business tools in one place</small></div></div>
+  <button class="drawer-link" onclick="menuGo('store')"><span>▣</span> My online store <b>›</b></button>
+  <button class="drawer-link" onclick="menuGo('customers')"><span>♙</span> Customers <b>›</b></button>
+  <button class="drawer-link" onclick="menuGo('analytics')"><span>⌁</span> Analytics <b>›</b></button>
+  <button class="drawer-link" onclick="menuGo('settings')"><span>⚙</span> Store settings <b>›</b></button>
+  <div class="drawer-divider"></div>
+  <button class="drawer-link" onclick="menuGo('admin')"><span>⌘</span> Company admin <b>›</b></button>
+  <button class="drawer-login" onclick="closeMenu();navigate('profile')">Business owner login / profile</button>
+  <p class="drawer-foot">ALYREN · Business creation & branding</p>
+</aside>
+<div class="modal" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box" id="modalBox"></div></div>
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js?v=20261203repair2" defer></script>
+</body>
+</html>
